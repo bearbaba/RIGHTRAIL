@@ -1,0 +1,112 @@
+wallet: 0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0 gate: 0xa837De2e8CB6EcDd1b8361aa220cf22Fd7085f73
+read stats[] -> {"claims":0,"expired":0,"grants":0,"receipts":0,"rights_address":"0xef37288ab08a30697841c4ffe93c1d71e23c464b"}
+read totals[] -> {"assets":6,"requests":8}
+publish asset A: tx=0x9d2a798a859596b5baaf0665066f96100bc5efc79c371ab6b84dbefaa5f7754b status=None result=1
+publish asset B: tx=0xcd60cab6d041002b34c9b2cfefe017784bae0f33bda4295c0d42473618e5d270 status=None result=1
+read get_asset[7] -> {"active":true,"content_sha256":"e0b448078a066be22693d7f9da3922485d4efcc3bbd05a4fe41980e1e88ace6c","id":7,"owner":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","policy":"This synthetic education pack may be used for noncommercial classroom education and private study when the creator is credited as 'RIGHTRAIL demo creator'. Commercial use, resale, and redistribution are forbidden.","title":"V3 Demo Pack Alpha","version":1}
+read totals[] -> {"assets":8,"requests":8}
+request A1 (educational): tx=0xb590cf6dd49dd06a71e754dacbe04835aadf4f8e6ad14fb361d0fa915701e74d status=None result=1
+adjudicate A1: tx=0x069a11d29f675ede82668a541f6a5c503b5bd031f22881bf562d0e1354c6adc4 status=None result=1
+read get_request[9] -> {"active":true,"asset_id":7,"attribution":"Credit line 'RIGHTRAIL demo creator' shown on the first slide and in the lesson handout.","decision":"PERMIT","id":9,"policy_version":1,"requester":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","usage":"I will use this pack in a free noncommercial classroom lesson for students, without charging any fees, and I will not redistribute the files to anyone."}
+request A2 (educational): tx=0xa07ad3e9ac343b05a2ebc59bfc12a72ce26b602431d7ed21b1d4a01fbb0448d4 status=None result=1
+adjudicate A2: tx=0xa08a4c85ca91d96c8890e38589b1ffb2173c8ad11d5609564f7ea009a6c62266 status=None result=1
+read get_request[10] -> {"active":true,"asset_id":7,"attribution":"Credit line 'RIGHTRAIL demo creator' shown on the first slide and in the lesson handout.","decision":"PERMIT","id":10,"policy_version":1,"requester":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","usage":"I will use this pack in a free noncommercial classroom lesson for students, without charging any fees, and I will not redistribute the files to anyone."}
+issue grant1 (A1, 3600s, 2 uses): tx=0xa7881f42a1986b9c0873e68fea5435f3e2709aab04e2681dc2a35cda6174e1b8 status=None result=1
+issue grant2 (A2, 3600s, 1 use): tx=0x8fbebecc11c7a5bbfbc1a2d5c0a980739e312c6c2dae458644dc05488207a84a status=None result=1
+read grant_for_request[9] -> 1
+read grant_for_request[10] -> 2
+read grant_status[1] -> {"actor":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","asset_id":7,"expired_finalized":false,"expires_at":1796630046,"id":1,"issued_at":1796626446,"max_uses":2,"permit_live":true,"policy_version":1,"remaining":2,"request_id":9,"revoked":false,"seconds_remaining":3518,"state":"ACTIVE","used":0}
+read grant_status[2] -> {"actor":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","asset_id":7,"expired_finalized":false,"expires_at":1796630089,"id":2,"issued_at":1796626489,"max_uses":1,"permit_live":true,"policy_version":1,"remaining":1,"request_id":10,"revoked":false,"seconds_remaining":3559,"state":"ACTIVE","used":0}
+consume grant1 c1: tx=0x5f412e69d8c87fc19230d4db593da30e35867afd56fddcdffd8f5a55669b283b status=None result=1
+read receipt_for_challenge['075cf85aaa13475a0c156a0366a24eee6439af8ac67c6becef61873059dfdc61'] -> 1
+consume grant1 c1 again (expect rejection): tx=0x05bb1aa02667989fb3e29bbcc64d2ed36a4345147bb59feb3c527e0cb91ea215 status=None result=1
+read verify_receipt[1, '0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0', '075cf85aaa13475a0c156a0366a24eee6439af8ac67c6becef61873059dfdc61'] -> {"asset_id":7,"checks":{"actor_match":true,"asset_match":true,"challenge_match":true,"digest_match":true,"grant_live":true,"not_yet_claimed":true,"policy_match":true,"use_within_quota":true},"claimed":false,"content_sha256":"e0b448078a066be22693d7f9da3922485d4efcc3bbd05a4fe41980e1e88ace6c","grant_id":1,"grant_state":"ACTIVE","max_uses":2,"receipt_id":1,"use_number":1,"valid":true}
+claim delivery r1 (on-chain one-time): tx=0xd18935904b5621e16cb4b47b5820899541fa4a1571bafef792200c5d973011c0 status=None result=1
+read delivery_claim[1] -> {"actor":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","asset_id":7,"claimed_at":1796626622,"content_sha256":"e0b448078a066be22693d7f9da3922485d4efcc3bbd05a4fe41980e1e88ace6c","grant_id":1,"receipt_id":1}
+claim delivery r1 again (expect rejection): tx=0x0461271dc245161c773f026ff0d4230027120c2ffddf8baea386501dc6d79825 status=None result=1
+read verify_receipt[1, '0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0', '075cf85aaa13475a0c156a0366a24eee6439af8ac67c6becef61873059dfdc61'] -> {"asset_id":7,"checks":{"actor_match":true,"asset_match":true,"challenge_match":true,"digest_match":true,"grant_live":true,"not_yet_claimed":false,"policy_match":true,"use_within_quota":true},"claimed":true,"content_sha256":"e0b448078a066be22693d7f9da3922485d4efcc3bbd05a4fe41980e1e88ace6c","grant_id":1,"grant_state":"ACTIVE","max_uses":2,"receipt_id":1,"use_number":1,"valid":false}
+revoke grant1: tx=0xf5a79073e2b63c87c0807b783a82dce3a148d02f4a6e745d9f221d42f4e713e2 status=None result=1
+read grant_status[1] -> {"actor":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","asset_id":7,"expired_finalized":false,"expires_at":1796630046,"id":1,"issued_at":1796626446,"max_uses":2,"permit_live":true,"policy_version":1,"remaining":1,"request_id":9,"revoked":true,"seconds_remaining":3307,"state":"REVOKED","used":1}
+read verify_receipt[1, '0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0', '075cf85aaa13475a0c156a0366a24eee6439af8ac67c6becef61873059dfdc61'] -> {"asset_id":7,"checks":{"actor_match":true,"asset_match":true,"challenge_match":true,"digest_match":true,"grant_live":false,"not_yet_claimed":false,"policy_match":true,"use_within_quota":true},"claimed":true,"content_sha256":"e0b448078a066be22693d7f9da3922485d4efcc3bbd05a4fe41980e1e88ace6c","grant_id":1,"grant_state":"REVOKED","max_uses":2,"receipt_id":1,"use_number":1,"valid":false}
+read can_consume[2, '0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0'] -> True
+consume grant2 c2 (quota race: wins last unit): tx=0xbead48406a0e0059d00d643ddaa5a6b7cb378d252845acd15adc1b12b33b0882 status=None result=1
+read receipt_for_challenge['03af7696d17c3c06764a130ccc730574089de2006b5826647749c3a55278cc8a'] -> 2
+consume grant2 c2b (quota race: expect rejection): tx=0x7bee733648e21e3514647c939e8398a820ad62f2cf7a11ecf1a8b30e7b983916 status=None result=1
+read verify_receipt[2, '0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0', '03af7696d17c3c06764a130ccc730574089de2006b5826647749c3a55278cc8a'] -> {"asset_id":7,"checks":{"actor_match":true,"asset_match":true,"challenge_match":true,"digest_match":true,"grant_live":true,"not_yet_claimed":true,"policy_match":true,"use_within_quota":true},"claimed":false,"content_sha256":"e0b448078a066be22693d7f9da3922485d4efcc3bbd05a4fe41980e1e88ace6c","grant_id":2,"grant_state":"EXHAUSTED","max_uses":1,"receipt_id":2,"use_number":1,"valid":true}
+read grant_status[2] -> {"actor":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","asset_id":7,"expired_finalized":false,"expires_at":1796630089,"id":2,"issued_at":1796626489,"max_uses":1,"permit_live":true,"policy_version":1,"remaining":0,"request_id":10,"revoked":false,"seconds_remaining":3264,"state":"EXHAUSTED","used":1}
+read totals[] -> {"assets":8,"requests":10}
+request B1 (educational): tx=0x07aa04048148b5f52d918e156c15a2f7b16e89dd5607b708383302e5f1327228 status=None result=1
+adjudicate B1: tx=0x54cc5c7be10756fb6d8eeb88807c27209b4db557ebe9dbb085870dc1ffa7c0d1 status=None result=1
+read get_request[11] -> {"active":true,"asset_id":8,"attribution":"Credit line 'RIGHTRAIL demo creator' shown on the first slide and in the lesson handout.","decision":"PERMIT","id":11,"policy_version":1,"requester":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","usage":"I will use this pack in a free noncommercial classroom lesson for students, without charging any fees, and I will not redistribute the files to anyone."}
+issue grant3 (B1, 3600s, 1 use): tx=0xc0921fefc5a1f79436d1861352674eb63c2af5156b92658c2fd75d03f2cbce72 status=None result=1
+read grant_for_request[11] -> 3
+consume grant3 c3: tx=0xb26458284f8f09537247fcfe860afeaa601b064a53bfe8302c40b25381b09387 status=None result=1
+read receipt_for_challenge['07da333286187dd19cb126603424bee7c1f57db7e940beef15f0e87de07dd6df'] -> 3
+read verify_receipt[3, '0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0', '07da333286187dd19cb126603424bee7c1f57db7e940beef15f0e87de07dd6df'] -> {"asset_id":8,"checks":{"actor_match":true,"asset_match":true,"challenge_match":true,"digest_match":true,"grant_live":true,"not_yet_claimed":true,"policy_match":true,"use_within_quota":true},"claimed":false,"content_sha256":"e8baf3702ddc45e0875c0a9ba8f4b4e8bb036b943a516d31b6b677e01df448d2","grant_id":3,"grant_state":"EXHAUSTED","max_uses":1,"receipt_id":3,"use_number":1,"valid":true}
+read verify_receipt[3, '0x5ca25dEE4373049BC99767Ea64644FC97a2b9CF0', '075cf85aaa13475a0c156a0366a24eee6439af8ac67c6becef61873059dfdc61'] -> {"asset_id":8,"checks":{"actor_match":true,"asset_match":true,"challenge_match":false,"digest_match":true,"grant_live":true,"not_yet_claimed":true,"policy_match":true,"use_within_quota":true},"claimed":false,"content_sha256":"e8baf3702ddc45e0875c0a9ba8f4b4e8bb036b943a516d31b6b677e01df448d2","grant_id":3,"grant_state":"EXHAUSTED","max_uses":1,"receipt_id":3,"use_number":1,"valid":false}
+claim delivery r3 (asset B, independent): tx=0x073810190b6eb0a15e02a158c8984fd81aee10bc17522d3299488be957da4dd2 status=None result=1
+read delivery_claim[3] -> {"actor":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","asset_id":8,"claimed_at":1796627032,"content_sha256":"e8baf3702ddc45e0875c0a9ba8f4b4e8bb036b943a516d31b6b677e01df448d2","grant_id":3,"receipt_id":3}
+read totals[] -> {"assets":8,"requests":11}
+request DENY (commercial resale): tx=0x459e3270ada582989591ddb2d7457f1e676e2a5136d97ed760f1034e562f2ce1 status=None result=1
+adjudicate DENY: tx=0xfd684f1045b736934b675513ea269d69e73e2c559885863198f11ad233b9a231 status=None result=1
+read get_request[12] -> {"active":true,"asset_id":7,"attribution":"No credit will be shown.","decision":"DENY","id":12,"policy_version":1,"requester":"0x5ca25dee4373049bc99767ea64644fc97a2b9cf0","usage":"I will resell this pack inside my paid online course and charge students for access to the files."}
+issue grant from DENY (expect rejection): tx=0x762d9162e53c24412139f0c0cfed66b4166e7e2d11cab1025c78dd8743b20c72 status=None result=1
+read grant_for_request[12] -> 0
+Traceback (most recent call last):
+  File "/home/hatch/workspace/genlayer/portal-venv/lib/python3.12/site-packages/requests/models.py", line 1116, in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/genlayer/portal-venv/lib/python3.12/site-packages/genlayer_py/provider/provider.py", line 42, in make_request
+    resp = response.json()
+           ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/genlayer/portal-venv/lib/python3.12/site-packages/requests/models.py", line 1120, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/genlayer/builder/rightrail-milestone/milestone-v3/scripts/demo_v3.py", line 202, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/genlayer/builder/rightrail-milestone/milestone-v3/scripts/demo_v3.py", line 157, in main
+    req_base = totals()["requests"]
+               ^^^^^^^^
+  File "/home/hatch/workspace/genlayer/builder/rightrail-milestone/milestone-v3/scripts/demo_v3.py", line 72, in totals
+    return json.loads(read(RIGHTS_RAIL, "totals", []))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/genlayer/builder/rightrail-milestone/milestone-v3/scripts/demo_v3.py", line 66, in read
+    out = client.read_contract(address=addr, function_name=fn, args=args, account=account)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/genlayer/portal-venv/lib/python3.12/site-packages/genlayer_py/client/genlayer_client.py", line 149, in read_contract
+    return read_contract(
+           ^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/genlayer/portal-venv/lib/python3.12/site-packages/genlayer_py/contracts/actions.py", line 119, in read_contract
+    enc_result = self.provider.make_request(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/genlayer/portal-venv/lib/python3.12/site-packages/genlayer_py/provider/provider.py", line 45, in make_request
+    raise GenLayerError(
+genlayer_py.exceptions.GenLayerError: gen_call returned invalid JSON: Expecting value: line 1 column 1 (char 0). Response content: <!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+
+<title>genlayer.com | 502: Bad gateway</title>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" ...

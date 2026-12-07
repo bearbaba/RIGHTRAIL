@@ -15,6 +15,32 @@ V2 extends the original AI permit with creator-issued per-request grants, bounde
 - Grant #3: distinct requester B received the same asset after Grant #1 was revoked. Actual expiry is 2026-11-26T06:43:25Z; one of two uses remains. Independent latest-final checks before and after expiry verified cross-wallet denial and expiry despite one unused quota unit and a current AI permit. See [CI post-expiry readback](https://github.com/bearbaba/RIGHTRAIL/actions/runs/45765958498). Separate-asset isolation and additional live negative tests remain unverified. V2 one-time delivery assumes durable Redis claim retention and does not revoke already downloaded bytes.
 - **V2 edited milestone demo:** https://youtu.be/bW1aYiJu6HI — unified workspace, historical replay evidence and live grant lifecycle readback. The original video below is V1.
 
+## V3 — on-chain one-time claims, asset isolation, live negative proofs (Studionet)
+
+V3 adds `ScopedRightsGateV3`, a new gate anchored to the same RightsRail
+AI-permit contract. The V1/V2 contracts and production workspace are unchanged.
+
+- **On-chain one-time delivery claim** (`claim_delivery`): the first claim for a
+  receipt wins atomically on-chain; a second claim is rejected on-chain. This
+  removes the V2 Redis SET NX retention assumption from the claim path — the
+  chain is the claim store.
+- **Terminal expiry finalization** (`expire_grant`): anyone can finalize a
+  TTL-expired grant into an irreversible EXPIRED state with an on-chain audit
+  record, instead of relying on clock checks alone.
+- **Lifecycle + verification views**: `grant_status` (ACTIVE / EXHAUSTED /
+  EXPIRED / REVOKED / PERMIT_LOST) and `verify_receipt` (single-call structured
+  verification binding actor, challenge, asset, digest, policy version, quota,
+  live permit, and unclaimed state).
+- **Live proofs closing the V2 gaps**: two-asset isolation, duplicate-challenge
+  rejection, quota race for the last unit, DENY issuance rejection,
+  expired+revoked simultaneously, and simultaneous grants under selective
+  revocation — all with finalized Studionet transactions.
+
+- **V3 gate:** `0xa837De2e8CB6EcDd1b8361aa220cf22Fd7085f73` — https://explorer-studio.genlayer.com/address/0xa837De2e8CB6EcDd1b8361aa220cf22Fd7085f73
+- **V3 deploy tx:** `0x964457856ccb90095a5b6999e7954d044134ebabfc730cae7e02391913c9599f` — https://explorer-studio.genlayer.com/tx/0x964457856ccb90095a5b6999e7954d044134ebabfc730cae7e02391913c9599f
+- **Evidence:** [docs/ONCHAIN_EVIDENCE_V3.md](docs/ONCHAIN_EVIDENCE_V3.md) · [invariants V2→V3](docs/INVARIANTS-V2-V3.md) · [milestone report](docs/V3_MILESTONE.md)
+- **Tests:** `python -m unittest discover -s tests -p 'test_*.py' -v` — V3 gate suite: 23 tests, all passing (2026-12-07); `genvm-lint check contracts/scoped_rights_gate_v3.py` passes (15 methods).
+
 ## Try it / reviewer links
 
 - **App:** https://rightrail.vercel.app/
